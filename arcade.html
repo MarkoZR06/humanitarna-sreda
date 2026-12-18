@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arcade Night – Humanitarna Sreda</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html"><img src="assets/logo.png" alt="Humanitarna Sreda"></a>
+      <nav class="nav">
+        <a href="index.html">Početna</a>
+        <a href="dogadjaji.html">Događaji</a>
+        <a href="arcade.html" class="active">Arcade Night</a>
+        <a class="nav-insta" href="https://www.instagram.com/humanitarna.sreda/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head container">
+      <span class="eyebrow">Humanitarna Sreda</span>
+      <h1>Arcade Night</h1>
+      <p class="lead">Sledeća Humanitarna Sreda je Arcade Night, u bilijar klubu Kvart.</p>
+    </section>
+
+    <!-- KADA I GDE + MAPA -->
+    <section class="container section">
+      <article class="event-card venue">
+        <div class="venue__info">
+          <span class="ticket__label">Lokacija</span>
+          <h2>BK Kvart</h2>
+          <ul class="venue__list">
+            <li><span class="venue__label">Kada</span><b id="a-datum">Sreda, 23. decembra u 19:00</b></li>
+            <li><span class="venue__label">Gde</span><b>Bilijar klub Kvart<br>Trifkovićev trg 5, Novi Sad</b></li>
+            <li><span class="venue__label">Ulaz</span><b id="a-ulaz">300 dinara</b></li>
+          </ul>
+          <a class="btn" href="https://maps.app.goo.gl/1d1W92Ema1V7UVtC7" target="_blank" rel="noopener">Otvori u Google mapama →</a>
+          <p class="venue__soon">Još informacija uskoro. Prati nas na <a href="https://www.instagram.com/humanitarna.sreda/" target="_blank" rel="noopener">Instagramu</a> da ništa ne propustiš.</p>
+        </div>
+        <div class="venue__map">
+          <!-- OpenStreetMap mapa sa pinom na BK Kvart (45.25724, 19.84396) -->
+          <iframe title="Mapa: BK Kvart, Trifkovićev trg 5, Novi Sad"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=19.840%2C45.255%2C19.848%2C45.259&amp;layer=mapnik&amp;marker=45.25724%2C19.84396"
+            allowfullscreen></iframe>
+        </div>
+      </article>
+    </section>
+
+    <!-- TIZER: MOŽDA TAKMIČENJE (lista je namerno mutna i vrti se sama) -->
+    <section class="container section">
+      <article class="event-card teaser">
+        <div class="teaser__head">
+          <span class="eyebrow">Uskoro…</span>
+          <h2>A možda bude i neko takmičenje?</h2>
+          <p class="muted">Ne smemo još ništa da otkrivamo, ali spremi se.</p>
+        </div>
+        <div class="teaser__window" aria-hidden="true">
+          <ul class="teaser__track" id="teaser-track"></ul>
+          <span class="teaser__lock"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Uskoro</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <a href="index.html" class="footer-brand"><img src="assets/logo.png" alt="Humanitarna Sreda" class="footer-logo"></a>
+      <a class="insta-link" href="https://www.instagram.com/humanitarna.sreda/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>
+        <span>Prati nas na Instagramu<br><b>@humanitarna.sreda</b></span>
+      </a>
+      <div class="footer-ftn">
+        <span class="ftn-badge"><img src="assets/ftn-logo.png" alt="Fakultet tehničkih nauka, Novi Sad"></span>
+        <span>Organizuje Studentska organizacija<br>Fakulteta tehničkih nauka</span>
+      </div>
+    </div>
+    <p class="footer-copy">© <span id="year"></span> Humanitarna Sreda</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    // Datum i ulaz iz js/config.js (SLEDECI_DOGADJAJ, ULAZ)
+    (function () {
+      const ev = window.HS_CONFIG.SLEDECI_DOGADJAJ;
+      const d = ev && new Date(ev.datum);
+      if (d && !isNaN(d)) document.getElementById('a-datum').textContent = HS.formatDatumVreme(d);
+      if (window.HS_CONFIG.ULAZ) document.getElementById('a-ulaz').textContent = window.HS_CONFIG.ULAZ;
+
+      // Tizer lista: lista je dva puta zaredom da bi se vrtela bez prekida
+      const redovi = [
+        ['Bilijar', 'Runda 1', '??? vs ???'],
+        ['Pikado', 'Runda 1', '??? vs ???'],
+        ['Stoni fudbal', '2 na 2', '??? vs ???'],
+        ['Bilijar', 'Polufinale', '??? vs ???'],
+        ['Pikado', 'Polufinale', '??? vs ???'],
+        ['Arkade', 'Rekord večeri', '??? poena'],
+        ['Finale', 'Pobednik', '???'],
+        ['Nagrada', 'Za najbolje', '???']
+      ];
+      const html = redovi.map(([igra, runda, ko]) => `
+        <li class="teaser__row">
+          <span class="teaser__game"><b>${igra}</b><small>${runda}</small></span>
+          <span class="teaser__who">${ko}</span>
+        </li>`).join('');
+      document.getElementById('teaser-track').innerHTML = html + html;
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Događaji – Humanitarna Sreda</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html"><img src="assets/logo.png" alt="Humanitarna Sreda"></a>
+      <nav class="nav">
+        <a href="index.html">Početna</a>
+        <a href="dogadjaji.html" class="active">Događaji</a>
+        <a href="arcade.html">Arcade Night</a>
+        <a class="nav-insta" href="https://www.instagram.com/humanitarna.sreda/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head container">
+      <span class="eyebrow">Arhiva</span>
+      <h1>Prošli događaji</h1>
+      <p class="muted">Neke od Humanitarnih Sreda koje smo do sada odradili. Hvala svima koji su došli, pevali, igrali i donirali.</p>
+    </section>
+
+    <!-- ISTAKNUTO: KARAOKE VEČE + HUMANITARNI FILM -->
+    <section class="container section">
+      <div class="featured-grid">
+        <article class="past-event past-event--featured past-event--karaoke">
+          <div class="past-event__img past-event__media">
+            <img class="past-event__backdrop" src="assets/video/karaoke.jpg" alt="" aria-hidden="true">
+            <video src="assets/video/karaoke.mp4" poster="assets/video/karaoke.jpg" controls playsinline preload="metadata" aria-label="Video sa karaoke večeri"></video>
+          </div>
+          <div class="past-event__scroll" tabindex="0" aria-label="Karaoke veče – opis i pobednici">
+          <div class="past-event__body">
+            <span class="past-event__date">Karaoke · 9. decembar 2026.</span>
+            <h3>Karaoke veče</h3>
+            <p>Pevalo se od prve do poslednje pesme i ponosni smo na sve pevače koji su izašli i uzeli mikrofon. Atmosfera je bila takva da niko nije hteo kući, a sve je bilo za Petru i Veru (<a href="https://www.budihuman.rs/korisnik/1477/petra-i-vera-vojnovic" target="_blank" rel="noopener">Budi human</a>).</p>
+            <p class="muted small" id="k-sazetak"></p>
+          </div>
+          <div class="past-event__results">
+            <h4>Pobednici večeri</h4>
+            <ol class="podium" id="k-podijum" aria-label="Prva tri mesta"></ol>
+          </div>
+          </div>
+        </article>
+
+        <article class="past-event past-event--featured past-event--film">
+          <div class="past-event__img past-event__media">
+            <img class="past-event__backdrop" src="assets/video/film.jpg" alt="" aria-hidden="true">
+            <video src="assets/video/film.mp4" poster="assets/video/film.jpg" controls playsinline preload="metadata" aria-label="Video sa humanitarnog filmskog večeri"></video>
+          </div>
+          <div class="past-event__body">
+            <span class="past-event__date">Filmsko veče</span>
+            <h3>Humanitarni film za Barić</h3>
+            <p>Pustili smo film <b>„Nebeska udica“</b>, uz kokice i dobro društvo, i skupljali za Barić preko udruženja <b>Srbi za Srbe</b>. Ako želiš i ti da pomogneš, uplati na njihov račun:</p>
+            <ul class="accounts">
+              <li>
+                <span class="accounts__label">Račun – Srbi za Srbe</span>
+                <span class="accounts__value">160-0000000279491-71</span>
+                <button class="copy-btn" type="button" data-copy="160-0000000279491-71" aria-label="Kopiraj račun Srbi za Srbe">Kopiraj</button>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIDEI SA PROŠLIH DOGAĐAJA -->
+    <section class="container section">
+      <div class="video-grid">
+        <article class="video-card">
+          <div class="video-card__media">
+            <video src="assets/video/slagalica.mp4#t=0.1" controls playsinline preload="metadata"></video>
+          </div>
+          <div class="video-card__body">
+            <span class="video-card__tag">Kviz veče</span>
+            <h3>Slagalica</h3>
+            <p>Naša verzija Slagalice u dva poluvremena, timovi su se borili za bodove, a najbolje su čekale nagrade.</p>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-card__media">
+            <video src="assets/video/kafanski.mp4#t=0.1" controls playsinline preload="metadata"></video>
+          </div>
+          <div class="video-card__body">
+            <span class="video-card__tag">Muzički kviz</span>
+            <h3>Kafanski kviz</h3>
+            <p>Pogađanje pesama od prvih taktova, a onda svi zajedno u glas, kafanske pesme, pevanje i prava kafanska atmosfera.</p>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-card__media">
+            <video src="assets/video/arkade.mp4#t=0.1" controls playsinline preload="metadata"></video>
+          </div>
+          <div class="video-card__body">
+            <span class="video-card__tag">Veče igara</span>
+            <h3>Arkade</h3>
+            <p>Bilijar, pikado i još gomila igara, veče takmičenja i dobre zabave za dobar cilj.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DOGAĐAJI IZ GOOGLE SHEETA (tab "Dogadjaji") -->
+    <section class="container section">
+      <div class="events-grid" id="events-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <a href="index.html" class="footer-brand"><img src="assets/logo.png" alt="Humanitarna Sreda" class="footer-logo"></a>
+      <a class="insta-link" href="https://www.instagram.com/humanitarna.sreda/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg>
+        <span>Prati nas na Instagramu<br><b>@humanitarna.sreda</b></span>
+      </a>
+      <div class="footer-ftn">
+        <span class="ftn-badge"><img src="assets/ftn-logo.png" alt="Fakultet tehničkih nauka, Novi Sad"></span>
+        <span>Organizuje Studentska organizacija<br>Fakulteta tehničkih nauka</span>
+      </div>
+    </div>
+    <p class="footer-copy">© <span id="year"></span> Humanitarna Sreda</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/rezultati-karaoke.js"></script>
+  <script>
+    (async function () {
+      // Samo jedan video svira u isto vreme
+      document.querySelectorAll('main video').forEach((v) => {
+        v.addEventListener('play', () => {
+          document.querySelectorAll('main video').forEach((o) => { if (o !== v) o.pause(); });
+        });
+      });
+
+      /* ---------- Karaoke veče: konačna rang-lista (js/rezultati-karaoke.js) ---------- */
+      const R = (window.HS_REZULTATI || {}).karaoke || [];
+      function glasova(n) {
+        const m10 = n % 10, m100 = n % 100;
+        if (m10 === 1 && m100 !== 11) return `${n} glas`;
+        if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return `${n} glasa`;
+        return `${n} glasova`;
+      }
+      document.getElementById('k-sazetak').textContent =
+        `Nastupilo je ${R.length} pevača i grupa, a publika je dala ${glasova(R.reduce((a, s) => a + s.votes, 0))}.`;
+
+      // Podijum: samo prva tri mesta, predugačka imena se skraćuju
+      const skrati = (t, max) => (t.length > max ? t.slice(0, max - 1).trimEnd() + '…' : t);
+      document.getElementById('k-podijum').innerHTML = R.slice(0, 3).map((s, i) => `
+        <li class="podium__place podium__place--${i + 1}">
+          <b class="podium__name" title="${HS.esc(s.ime)}">${HS.esc(skrati(s.ime, 16))}</b>
+          <span class="podium__song" title="${HS.esc(s.pesma)}">${HS.esc(skrati(s.pesma, 20))}</span>
+          <div class="podium__step"><span>${i + 1}</span></div>
+        </li>`).join('');
+
+      /* ---------- Ostali prošli događaji iz Google Sheeta (tab Dogadjaji) ---------- */
+      const grid = document.getElementById('events-grid');
+      let events = [];
+      try { events = (await HS.ucitaj()).events; } catch (e) { console.warn(e); }
+      // Karaoke veče je već prikazano gore, pa ga ovde preskačemo
+      const prosli = HS.prosliDogadjaji(HS.pripremiDogadjaje(events))
+        .filter((e) => !/karaoke/i.test((e.stranica || '') + ' ' + e.naziv));
+      if (!prosli.length) {
+        grid.parentElement.hidden = true;
+        return;
+      }
+      grid.innerHTML = prosli.map((e) => `
+        <article class="past-event">
+          ${e.slika ? `<div class="past-event__img"><img src="${HS.esc(e.slika)}" alt="${HS.esc(e.naziv)}" loading="lazy"></div>` : ''}
+          <div class="past-event__body">
+            <span class="past-event__date">${HS.formatDatum(e.date)}</span>
+            <h3>${HS.esc(e.naziv)}</h3>
+            ${e.mesto ? `<p class="muted small">${HS.esc(e.mesto)}</p>` : ''}
+            ${e.opis ? `<p>${HS.esc(e.opis)}</p>` : ''}
+          </div>
+        </article>`).join('');
+    })();
+  </script>
+</body>
+</html>
