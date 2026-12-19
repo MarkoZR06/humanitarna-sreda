@@ -34,7 +34,7 @@
 
     <!-- ISTAKNUTO: KARAOKE VEČE + HUMANITARNI FILM -->
     <section class="container section">
-      <div class="featured-grid">
+      <div class="featured-grid swipe">
         <article class="past-event past-event--featured past-event--karaoke">
           <div class="past-event__img past-event__media">
             <img class="past-event__backdrop" src="assets/video/karaoke.jpg" alt="" aria-hidden="true">
@@ -77,7 +77,7 @@
 
     <!-- VIDEI SA PROŠLIH DOGAĐAJA -->
     <section class="container section">
-      <div class="video-grid">
+      <div class="video-grid swipe">
         <article class="video-card">
           <div class="video-card__media">
             <video src="assets/video/slagalica.mp4#t=0.1" controls playsinline preload="metadata"></video>
@@ -194,6 +194,39 @@
           </div>
         </article>`).join('');
     })();
+
+    // Telefon: tačkice ispod kartica koje se prevlače levo-desno
+    document.querySelectorAll('.swipe').forEach((traka) => {
+      const stavke = Array.from(traka.children);
+      const tacke = document.createElement('div');
+      tacke.className = 'swipe-dots';
+      stavke.forEach((stavka, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', `Prikaži ${i + 1}. od ${stavke.length}`);
+        b.addEventListener('click', () => {
+          traka.scrollTo({ left: stavka.offsetLeft - (traka.clientWidth - stavka.offsetWidth) / 2, behavior: 'smooth' });
+        });
+        tacke.appendChild(b);
+      });
+      traka.after(tacke);
+
+      const osvezi = () => {
+        const sredina = traka.scrollLeft + traka.clientWidth / 2;
+        let najbliza = 0, razlika = Infinity;
+        stavke.forEach((s, i) => {
+          const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - sredina);
+          if (d < razlika) { razlika = d; najbliza = i; }
+        });
+        tacke.querySelectorAll('button').forEach((b, i) => {
+          b.classList.toggle('is-active', i === najbliza);
+          b.setAttribute('aria-current', i === najbliza ? 'true' : 'false');
+        });
+      };
+      traka.addEventListener('scroll', osvezi, { passive: true });
+      window.addEventListener('resize', osvezi);
+      osvezi();
+    });
   </script>
 </body>
 </html>

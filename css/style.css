@@ -415,6 +415,29 @@ p { margin: 0 0 1rem; }
 .copy-btn:hover { background: var(--raised-2); }
 .copy-btn:active { transform: scale(0.98); }
 
+/* Tačkice za prevlačenje (vide se samo na telefonu) */
+.swipe { position: relative; }
+.swipe-dots { display: none; justify-content: center; gap: 0.25rem; margin-top: 0.5rem; }
+.swipe-dots button {
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.swipe-dots button::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line-strong);
+  transition: width 200ms var(--ease), background-color 200ms var(--ease);
+}
+.swipe-dots button.is-active::before { width: 20px; background: var(--text); }
+
 /* ---------- Video kartice (prošle večeri) ---------- */
 .video-grid {
   display: grid;
@@ -615,9 +638,19 @@ p { margin: 0 0 1rem; }
   .ticket__stub::after, .venue__map::after { top: -11px; bottom: auto; left: auto; right: -11px; }
   .venue__map { min-height: 300px; }
 
-  .footer-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-  .footer-brand, .footer-ftn { justify-self: center; }
-  .footer-ftn { flex-direction: column; text-align: center; }
+  /* footer: logo Srede + FTN u redu, ispod natpis, pa Instagram i TikTok */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "brand badge" "ftntext ftntext" "social social";
+    column-gap: 1.25rem;
+    row-gap: 1rem;
+    text-align: center;
+  }
+  .footer-brand { grid-area: brand; justify-self: end; margin-right: -1.25rem; } /* logo.png ima providan prostor desno */
+  .footer-ftn { display: contents; }
+  .ftn-badge { grid-area: badge; justify-self: start; }
+  .footer-ftn > span:last-child { grid-area: ftntext; justify-self: center; text-align: center; font-size: 0.8125rem; }
+  .footer-social { grid-area: social; }
 }
 
 /* ---------- Telefon ---------- */
@@ -630,7 +663,9 @@ p { margin: 0 0 1rem; }
   .site-header .container { flex-direction: column; gap: 0.25rem; padding: 0.5rem 0; }
   .logo img { height: 44px; }
   .nav { justify-content: center; }
-  .nav a { padding: 0.5rem 0.75rem; font-size: 0.9375rem; }
+  .nav { gap: 0.125rem; }
+  .nav a { padding: 0.5rem 0.625rem; font-size: 0.9375rem; }
+  .nav a.nav-insta { width: 2rem; margin-left: 0; }
 
   .hero { padding: 3rem 0 2rem; }
   .hero-sub { font-size: 1rem; margin-bottom: 1.5rem; }
@@ -660,18 +695,27 @@ p { margin: 0 0 1rem; }
   .accounts__value { font-size: 0.875rem; }
 
   .events-grid { grid-template-columns: 1fr; }
-  /* videi: prevlačenje levo-desno */
-  .video-grid {
+  /* istaknute kartice i videi: prevlačenje levo-desno, tačkice ispod */
+  .swipe {
     display: flex;
     gap: 0.75rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     margin-inline: -0.75rem;
-    padding: 0 0.75rem 0.75rem;
+    padding: 0 0.75rem 0.25rem;
     scrollbar-width: none;
   }
-  .video-grid::-webkit-scrollbar { display: none; }
-  .video-card { flex: 0 0 78%; scroll-snap-align: center; }
+  .swipe::-webkit-scrollbar { display: none; }
+  .swipe > * { scroll-snap-align: center; }
+  .past-event--featured { flex: 0 0 88%; }
+  .video-card { flex: 0 0 78%; }
+  .swipe-dots { display: flex; }
+
+  .footer-logo { height: 44px; }
+  .ftn-badge { width: 48px; height: 48px; }
+  .footer-social > :first-child, .footer-social > :last-child { justify-self: center; }
+  .insta-link { flex-direction: column; gap: 0.375rem; padding: 0.5rem; font-size: 0.8125rem; text-align: center; }
+  .insta-link svg { flex: none; }
   .video-card__body { padding: 1rem 1.25rem 1.25rem; }
 
   .demo-badge { left: 50%; right: auto; transform: translateX(-50%); bottom: 0.5rem; white-space: nowrap; font-size: 0.75rem; }
