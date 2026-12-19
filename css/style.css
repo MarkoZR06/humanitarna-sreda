@@ -263,7 +263,7 @@ p { margin: 0 0 1rem; }
 .about__text { max-width: 42rem; margin-inline: auto; text-align: center; }
 .about h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); margin-bottom: 1.25rem; }
 .about__text p { color: var(--text-2); font-size: 1.0625rem; }
-.about .btn { margin-top: 0.5rem; }
+.social-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 0.5rem; }
 
 /* ---------- Naslov podstranice ---------- */
 .page-head { text-align: center; padding: 4rem 0 2.5rem; max-width: 48rem; }
@@ -531,6 +531,10 @@ p { margin: 0 0 1rem; }
   gap: 1.5rem;
 }
 .footer-brand { justify-self: start; }
+/* dve jednake kolone: razmak između Instagrama i TikToka je tačno na sredini strane */
+.footer-social { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.footer-social > :first-child { justify-self: end; }
+.footer-social > :last-child { justify-self: start; }
 .footer-logo { height: 56px; display: block; }
 .insta-link {
   display: flex;
